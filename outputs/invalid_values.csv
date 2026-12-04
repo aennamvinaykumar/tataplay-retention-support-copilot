@@ -1,0 +1,8 @@
+dataset,column,rule,invalid_count,details
+subscribers.csv,age,outside 10-100 inclusive,6,
+subscribers.csv,subscriber_id,duplicated identifier,15,
+subscribers.csv,age,invalid values after exact-row removal,6,
+recharges.csv,recharge_id,duplicated identifier,60,
+recharges.csv,subscriber_id,duplicated identifier before exact-row removal,10713,
+recharges.csv,subscriber_id,no matching subscriber,10,
+tickets.csv,text,blank or unreadable ellipsis,4,

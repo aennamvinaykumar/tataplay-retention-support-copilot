@@ -1,0 +1,22 @@
+PART A CLEANING REPORT
+======================
+
+subscribers.csv: raw=2415 rows, clean=2400 rows, columns=17, exact rows removed=15
+plans.csv: raw=6 rows, clean=6 rows, columns=5, exact rows removed=0
+recharges.csv: raw=13055 rows, clean=12985 rows, columns=6, exact rows removed=70
+tickets.csv: raw=150 rows, clean=150 rows, columns=4, exact rows removed=0
+policy_eval.csv: raw=16 rows, clean=16 rows, columns=3, exact rows removed=0
+few_shot_examples.csv: raw=13 rows, clean=13 rows, columns=2, exact rows removed=0
+
+Subscriber decisions
+- Raw missing ages: 99
+- Invalid ages converted to NaN: 6
+- Clean missing ages: 104
+- Clean invalid ages remaining: 0
+- Raw exact duplicate rows removed: 15
+- Duplicate subscriber IDs after cleaning: 0
+- Canonical city values: Bengaluru, Chennai, Delhi, Hyderabad, Kolkata, Mumbai, Pune
+- Missing payment_mode retained as missing: 114
+- Missing next_cycle_recharge_inr retained as missing: 514
+
+No arbitrary imputation or outlier removal was performed.

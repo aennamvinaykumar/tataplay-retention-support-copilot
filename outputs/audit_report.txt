@@ -1,0 +1,37 @@
+PART A DATA AUDIT REPORT
+========================
+
+Scope
+-----
+Audited every CSV under data/raw and every policy text under data/policies.
+Raw files were read without modification.
+
+Subscriber findings
+-------------------
+Original records: 2415
+Exact duplicate records: 15
+Records after exact-row removal: 2400
+Duplicate subscriber identifiers after exact-row removal: 0
+Missing ages in raw data: 99
+Invalid ages in raw data (outside 10-100): 6
+Missing ages after exact-row removal and invalid-age conversion: 104
+Missing payment modes: 116
+Missing next-cycle recharge values: 516
+
+Cleaning decisions
+------------------
+- Remove exact duplicate subscriber and recharge rows only.
+- Convert age values outside 10-100 to NaN; do not impute.
+- Normalize city aliases to seven canonical city names.
+- Normalize Yes/No-like values to canonical Yes/No.
+- Preserve missing payment_mode and next_cycle_recharge_inr; no arbitrary imputation.
+- Normalize recharge status, channel, date and INR amount fields.
+- Preserve outliers and unreadable text; they are reported, not silently deleted.
+
+Dataset findings
+----------------
+Plans: 6 rows
+Recharges: 13055 raw rows; exact duplicates=60
+Tickets: 150 raw rows; ellipsis/unreadable text=4
+Policy evaluation rows: 16; intentional blank expected_file/expected_fact rows=4
+Few-shot examples: 13

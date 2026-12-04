@@ -1,0 +1,23 @@
+city_raw,city_canonical,count
+BENGALURU ,Bengaluru,43
+Bangalore,Bengaluru,57
+Bengaluru,Bengaluru,244
+bengaluru,Bengaluru,48
+Chennai,Chennai,239
+Madras,Chennai,73
+chennai,Chennai,79
+Delhi,Delhi,271
+New Delhi,Delhi,85
+delhi,Delhi,82
+Hyd,Hyderabad,52
+Hyderabad,Hyderabad,164
+hyderabad,Hyderabad,48
+Calcutta,Kolkata,27
+Kolkata,Kolkata,99
+kolkata,Kolkata,32
+Bombay,Mumbai,91
+Mumbai,Mumbai,338
+mumbai,Mumbai,96
+PUNE,Pune,41
+Pune,Pune,161
+pune,Pune,45

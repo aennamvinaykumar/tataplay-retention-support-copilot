@@ -1,0 +1,11 @@
+dataset,column,count,missing,min,q1,median,q3,max
+subscribers.csv,tenure_months,2415,0,0.0,8.0,21.0,35.0,60.0
+subscribers.csv,age,2316,99,-1.0,30.0,38.0,45.0,150.0
+subscribers.csv,add_on_count,2415,0,0.0,0.0,1.0,1.0,3.0
+subscribers.csv,monthly_recharge_inr,2415,0,199.0,348.0,498.0,746.0,1146.0
+subscribers.csv,hours_watched_per_week,2415,0,2.0,9.0,17.2,25.1,48.2
+subscribers.csv,hd_hours_per_week,2415,0,0.0,6.5,11.6,17.8,35.0
+subscribers.csv,sports_hours_per_week,2415,0,0.0,4.3,7.6,11.55,23.2
+subscribers.csv,channels_watched,2415,0,3.0,4.0,7.0,10.0,20.0
+subscribers.csv,support_calls_90d,2415,0,0.0,0.0,1.0,3.0,6.0
+subscribers.csv,next_cycle_recharge_inr,1899,516,190.44,397.92999999999995,624.65,906.96,1381.92

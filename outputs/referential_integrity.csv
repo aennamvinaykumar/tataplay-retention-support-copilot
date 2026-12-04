@@ -1,0 +1,4 @@
+relationship,source_count,invalid_count,invalid_example
+subscriber.plan_id -> plans.plan_id,2415,0,
+recharge.subscriber_id -> subscriber.subscriber_id,13055,10,TP09000; TP09001; TP09002; TP09003; TP09004; TP09005; TP09006; TP09007; TP09008; TP09009
+ticket.subscriber_id -> subscriber.subscriber_id,150,0,
