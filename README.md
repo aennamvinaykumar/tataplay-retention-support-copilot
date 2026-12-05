@@ -217,3 +217,55 @@ Selected Logistic Regression coefficient readings:
 
 The saved model is `outputs/churn_model.joblib`. It was reloaded successfully and produced identical predictions. The final test scores are stored in `outputs/test_scores.csv`, containing 480 rows.
 
+## Part C: Segments, Spend Model and Revenue at Risk
+
+### Task 1: K-means segmentation
+
+K-means clustering was run on scaled `tenure_months`, `hours_watched_per_week`, and `monthly_recharge_inr` values. K values from 2 through 8 were compared using inertia and silhouette score. K=3 was selected from the allowed choices of 3, 4, and 5 because it provided the strongest silhouette score among those choices and a useful business segmentation.
+
+### Task 2: Segment profiles and assignment
+
+The three segments were named using the official rules:
+
+| Cluster | Name | Subscribers | Mean tenure | Mean hours watched | Mean monthly recharge | Churn rate |
+|---:|---|---:|---:|---:|---:|---:|
+| 0 | Premium | 651 | 34.19 | 31.73 | INR 872.60 | 11.06% |
+| 1 | Standard | 717 | 32.42 | 13.36 | INR 404.24 | 16.04% |
+| 2 | At-Risk | 1,032 | 8.15 | 13.40 | INR 464.75 | 31.69% |
+
+`Premium` has the highest mean monthly recharge. `At-Risk` has the highest churn rate. A new subscriber with tenure 4, 15 weekly hours watched, and INR 520 monthly recharge was assigned to cluster 2, `At-Risk`.
+
+The segment assignments are stored in `outputs/segments.csv` with 2,400 rows.
+
+### Task 3: Collinearity and spend model
+
+The following feature pairs had correlations above 0.9:
+
+- `hours_watched_per_week` and `sports_hours_per_week`: 0.947
+- `hd_hours_per_week` and `hours_watched_per_week`: 0.979
+- `hd_hours_per_week` and `sports_hours_per_week`: 0.927
+- `channels_watched` and `hours_watched_per_week`: 0.938
+- `channels_watched` and `hd_hours_per_week`: 0.921
+
+The target `next_cycle_recharge_inr` was predicted using 1,508 training rows and 378 test rows. Median imputation and standard scaling were fitted inside each model pipeline.
+
+| Model | R² | RMSE |
+|---|---:|---:|
+| Linear Regression | 0.992996 | 24.699878 |
+| Ridge Regression | 0.993022 | 24.654669 |
+| Lasso Regression | 0.993028 | 24.644343 |
+
+Lasso reduced the coefficients of `age`, `tenure_months`, `hours_watched_per_week`, and `channels_watched` to zero. The viewing-related removals are consistent with the strong correlations between the viewing variables.
+
+The coefficient stability test gave a standard deviation of 1.9716 for the Linear Regression `hours_watched_per_week` coefficient and 1.8803 for Ridge. Ridge was slightly more stable across the five 80% training subsamples.
+
+### Task 4: Revenue at risk
+
+Revenue at risk was calculated as:
+
+```text
+churn probability × predicted next-cycle recharge
+```
+
+The top 15 test subscribers were saved to `outputs/retention_priority.csv`. Thirteen of the 15 subscribers in the priority list had churned, exceeding the official requirement of at least nine.
+
