@@ -269,3 +269,47 @@ churn probability × predicted next-cycle recharge
 
 The top 15 test subscribers were saved to `outputs/retention_priority.csv`. Thirteen of the 15 subscribers in the priority list had churned, exceeding the official requirement of at least nine.
 
+## Part D: Support Copilot
+
+### Task 1: Reliable offline client
+
+The client uses the supplied offline `mock_llm.py` and model name `openai/gpt-4o-mini`. It handles successful responses, detects the `length` finish reason, raises clear errors for status 400, 401, and 404, and retries status 429 with exponential backoff. The required demonstrations passed: missing authorization returned 401, the wrong URL returned 404, the token limit was detected, the memory test returned the stored name, and 30 successful logical calls required 33 underlying calls because three rate limits were retried.
+
+### Task 2: Prompts and few-shot classification
+
+The ticket classifier was evaluated on 146 readable tickets using the weak, strong zero-shot, and strong few-shot prompts. The results were:
+
+| Prompt | Valid predictions | Correct predictions |
+|---|---:|---:|
+| Weak | 0 | Not applicable |
+| Strong zero-shot | 146 | 123 |
+| Strong few-shot | 146 | 142 |
+
+The few-shot prompt used the 13 supplied labelled examples and produced the strongest classification result.
+
+### Task 3: Validated extraction
+
+The `TicketRecord` Pydantic model validates subscriber ID, category, urgency from 1 to 5, and the Boolean refund field. Across all 150 tickets:
+
+- 118 were valid on the first attempt.
+- 28 became valid after one retry.
+- 4 became `manual_review` after the allowed retries.
+
+The extraction results are stored in `outputs/ticket_extractions.jsonl`.
+
+### Task 4: Policy assistant
+
+The five policy documents were split into 13 chunks using size 400 and overlap 60. The chunks were stored in an in-memory ChromaDB collection using cosine distance. A rejection threshold of 0.32 was used: below the threshold, the assistant returned the exact fallback sentence without calling the model.
+
+The 16-question evaluation handled all questions correctly: 16 of 16 file/fallback checks and 16 of 16 fact checks passed. The evaluation is stored in `outputs/rag_eval.csv`.
+
+### Task 5: Retention briefs
+
+Retention briefs were generated for the 15 subscribers in `outputs/retention_priority.csv`. Failed recharges were read through SQL, saved churn probabilities were recomputed and matched, three policy chunks were retrieved for each subscriber, and every generated JSON brief was validated with Pydantic.
+
+- Briefs generated: 15
+- Saved-probability checks passed: 15
+- Retention-offer consistency checks passed: 15
+
+The final briefs are stored in `outputs/retention_briefs.jsonl`.
+
