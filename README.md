@@ -2,6 +2,30 @@
 
 This repository contains the synthetic data foundation and later-stage implementation files for the Tata Play subscriber retention and support capstone.
 
+## Overview
+
+This project builds a Tata Play Subscriber Retention & Support Copilot from synthetic subscriber, recharge, ticket, plan, and policy data. It audits and cleans the data, stores trusted tables in SQLite, predicts churn, segments subscribers, ranks revenue at risk, classifies support tickets, answers policy questions with retrieval, and creates validated retention briefs.
+
+## Reproduce
+
+Run these commands from the project root:
+
+```powershell
+python -m venv .venv
+& ".\.venv\Scripts\Activate.ps1"
+pip install -r requirements.txt
+python generate_data.py
+python src/audit_data.py
+python src/clean_data.py
+python -m unittest discover -s tests -v
+python src/build_database.py
+python src/churn_analysis.py
+python src/segmentation.py
+python src/support_copilot.py
+```
+
+The Part D outputs are also available in `outputs/` so the reported results can be reviewed without making live language-model calls.
+
 ## Part A: Data Foundation
 
 Part A audits the supplied raw datasets, checks their relationships, applies only documented cleaning decisions, and writes reproducible cleaned CSVs and audit reports.
@@ -312,4 +336,12 @@ Retention briefs were generated for the 15 subscribers in `outputs/retention_pri
 - Retention-offer consistency checks passed: 15
 
 The final briefs are stored in `outputs/retention_briefs.jsonl`.
+
+## Limitations and Next Steps
+
+- The datasets are synthetic and do not represent real Tata Play subscribers.
+- The analysis uses one observation window and one churn month.
+- The language model is a deterministic offline mock, not a production language model.
+- The top-15 revenue-at-risk list uses test subscribers whose outcomes are already known, so it is an evaluation demonstration rather than an unseen future deployment list.
+- The retrieval margin between answerable and unanswerable questions is narrow, so a production system would need further threshold testing and monitoring.
 
